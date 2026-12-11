@@ -4,7 +4,7 @@ import Title from '../components/Title';
 import { ProductItem } from '../components/ProductItem';
 
 const Collection = () => {
-  const { products } = useContext(ShopContext);
+  const { products, search, showSearch } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(true);
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
@@ -71,6 +71,10 @@ const Collection = () => {
   const applyFilterAndSort = () => {
     let productsCopy = products.slice();
 
+      if(showSearch && search) {
+        productsCopy = productsCopy.filter((product) => product.name.toLowerCase().includes(search.toLowerCase()))
+      }
+
       if (category.length > 0) {
         productsCopy = productsCopy.filter((product) => category.includes(product.category));
       }
@@ -103,7 +107,7 @@ const Collection = () => {
 
   useEffect(() => {
     applyFilterAndSort();
-  }, [category, subCategory, sortType, products])
+  }, [category, subCategory, sortType, products, search, showSearch])
 
 
   return (

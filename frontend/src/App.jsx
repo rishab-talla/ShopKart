@@ -12,25 +12,27 @@ import Placeholder from './pages/Placeholder'
 import Products from './pages/Products'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import SearchBar from './components/SearchBar'
 
 const App = () => {
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
       <Navbar />
+      <SearchBar />
       <Routes>
-        <Route path = "/" element = {<Home />} />
-        <Route path = "/about" element = {<About />} />
-        <Route path = "/cart" element = {<Cart />} />
-        <Route path = "/collection" element = {<Collection />} />
-        <Route path = "/contact" element = {<Contact />} />
-        <Route path = "/login" element = {<Login />} />
-        <Route path = "/orders" element = {<Orders />} />
-        <Route path = "/placeholder" element = {<Placeholder />} />
-        <Route path = "/products" element = {<Products />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/collection" element={<Collection />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/placeholder" element={<Placeholder />} />
+        <Route path="/products" element={<Products />} />
       </Routes>
-      
-      <Footer/>
-      </div>
+
+      <Footer />
+    </div>
   )
 }
 
